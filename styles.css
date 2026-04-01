@@ -12,18 +12,44 @@ body {
 .map-container {
   flex: 2;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
   overflow: hidden;
   background: #f8fafc;
   padding: 24px;
 }
 
-.map-container svg {
+.map-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.page-title {
+  margin: 0 0 16px 0;
+  font-size: 2rem;
+  color: #1f2937;
+  text-align: center;
+}
+
+#mapArea {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+#mapArea svg {
   max-width: 100%;
-  max-height: 90vh;
+  max-height: 100%;
   width: auto;
   height: auto;
+  display: block;
 }
 
 .info-panel {
@@ -37,6 +63,12 @@ body {
   flex-direction: column;
   align-items: center;
   text-align: center;
+  opacity: 1;
+  transition: opacity 0.15s ease;
+}
+
+.info-panel.fade {
+  opacity: 0.4;
 }
 
 #stateTitle {
@@ -92,36 +124,30 @@ svg path.active {
   fill: #2563eb !important;
 }
 
-.map-wrapper {
-  width: 100%;
+.country-toggle {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
 }
 
-.page-title {
-  margin: 0 0 16px 0;
-  font-size: 2rem;
-  color: #1f2937;
-  text-align: center;
+.country-btn {
+  border: 1px solid #cbd5e1;
+  background: white;
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #374151;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s ease;
 }
 
-.map-wrapper svg {
-  width: 100%;
-  height: auto;
-  max-height: 80vh;
+.country-btn:hover {
+  background: #f1f5f9;
 }
 
-.info-panel.fade {
-  opacity: 0.4;
-  transition: opacity 0.15s ease;
-}
-
-.info-panel {
-  opacity: 1;
-  transition: opacity 0.15s ease;
-}
-
-body {
-  font-family: "Segoe UI", Arial, sans-serif;
+.country-btn.active {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
 }
